@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CPR Player Sheet v2.26</title>
+<title>CPR Player Sheet v2.28</title>
 <style>
 :root, [data-theme="dark"]{
   --bg:#0b0f14; --panel:#121821; --panel2:#18212c; --ink:#e3ebf2; --muted:#8ea3b5; --line:#2a3644;
@@ -1753,10 +1753,12 @@ function secretDecode(key,code){ const o=decodeCode('CPRSEC',code); if(!o||o.v!=
    Design rule: every number has ONE source. Derived values are computed,
    never stored. Humanity, IP and Cash only change through ledger lines.
    ===================================================================== */
-const VERSION = '2.26';
+const VERSION = '2.28';
 const VERSION_DATE = '2026-12-12';
 /* Every delivered update bumps VERSION and adds a line here (newest first). */
 const CHANGELOG=[
+ ['2.28','2026-12-12','☁ Restoring a cloud backup now needs your GM\'s OK: pick the save, your GM clicks Allow in their GM Tool, and it loads by itself. Nobody else at the table can load your character.'],
+ ['2.27','2026-12-12','☁ Cloud backups (📡 Live): while you\'re joined, your sheet saves a full backup to your GM\'s table every few minutes when something changed (the last 5 are kept), plus a ☁ Back up now button in 📡 Live and Export / Import. Lost your character to cleared browser data? Open the sheet, 📡 Live → paste the join code → ☁ Restore a character, pick the save, and once your GM clicks Allow you\'re back and rejoined.'],
  ['2.26','2026-12-12','🎲 Roll requests (📡 Live): when your GM asks for a roll (a skill, Death Save, Facedown, Humanity loss or a Role ability), a pop-up opens with a big Roll button and a box to spend LUCK first. Close it and it waits in a "🎲 Your GM asks" bar at the top of the sheet. The roll uses your real numbers (skill, wound penalty, cyberware and role bonuses, the GM\'s modifier) and the result goes straight to the GM. Skill checks: Core p.129 · Facedown: Core p.194.'],
  ['2.25','2026-12-09','📡 Live Table: your rolls now show on the GM\'s screen as you make them. Attack rolls arrive ready for the GM to resolve (weapon, total, aimed shot, autofire, ammo), and your damage roll follows, so there\'s no attack code to copy while you\'re connected.'],
  ['2.24','2026-12-09','📡 Live Table (top bar): paste the join code from your GM (GM Tool v1.27+). While joined, your sheet reports to the GM by itself, hits the GM resolves on you are applied here with a pop-up showing each step, secrets arrive in 🤫 Secrets by themselves, and live sellers appear on the 🌙 Night Market page with one shared stock: your purchase is checked with the GM\'s server first, so the last one sells once. Codes still work as a backup.'],
@@ -1834,7 +1836,7 @@ const HELP = {
  BODY:['Body','Averaged with WILL to set Hit Points. Your Death Save equals your BODY.','Core p.79'],
  EMP:['Empathy','EMP is not edited directly once play starts. It follows your Humanity: every time the ten\'s place of your Humanity changes, EMP becomes that ten\'s place (50 Humanity = EMP 5, 46 Humanity = EMP 4). The number under the box is your original EMP from character creation, which never changes.','Core p.80, 229'],
  bcnm:['Black Chrome Night Markets','Six ready-made Night Markets, each with its Fixer, schedule, location, invite rules, security, and a map of themed stalls. The book doesn\'t list each stall\'s stock, so this sheet stocks every stall with 1d10 kinds of goods that fit its theme (the same count as Core p.338), drawn from Core and Black Chrome. Like any Night Market, it\'s a list of kinds of goods, not limited stock. The GM can reroll, remove or add items, then Share the code.','Black Chrome p.131–155; Core p.337–339'],
- live:['Live Table','When the GM asks for a roll, a pop-up opens (Roll, with LUCK to spend first); if you close it, it waits in the 🎲 Your GM asks bar at the top until you roll. The GM sees the result, and whether it beat their DV; you only see the DV if they chose to show it. Your GM runs a Live Table from their GM Tool (their own Google Apps Script). Paste the join code under 📡 Live. While joined: every roll you make shows on the GM\'s 🎲 Player rolls feed (attack rolls load straight into the GM\'s attack form, then your damage roll), every few seconds your sheet reports your numbers to the GM\'s Crew page (and, in a fight where the GM tracks you, your HP and armor once you\'ve applied their hits); hits the GM resolves on you are applied here by themselves with the same steps as 📥 Apply hit, and listed in your roll log and change log; secrets sent to you open by themselves into 🤫 Secrets; sellers the GM marks live appear on the 🌙 Night Market page with one shared stock, and your purchase is checked with the GM\'s server first, so two players can\'t both buy the last one. Your handle is your address: keep it the same as the one your GM knows. If the connection drops, codes still work.','Hits: Core p.170, 186–188 · Night Markets: Core p.338'],
+ live:['Live Table','☁ Backups: while joined, your full sheet is saved to the GM\'s table every few minutes when something changed (last 5 kept), or right away with ☁ Back up now. To restore after clearing your browser: 📡 Live → paste the join code → ☁ Restore a character. Restoring needs your GM to click Allow in their GM Tool, so ask them when you do it. When the GM asks for a roll, a pop-up opens (Roll, with LUCK to spend first); if you close it, it waits in the 🎲 Your GM asks bar at the top until you roll. The GM sees the result, and whether it beat their DV; you only see the DV if they chose to show it. Your GM runs a Live Table from their GM Tool (their own Google Apps Script). Paste the join code under 📡 Live. While joined: every roll you make shows on the GM\'s 🎲 Player rolls feed (attack rolls load straight into the GM\'s attack form, then your damage roll), every few seconds your sheet reports your numbers to the GM\'s Crew page (and, in a fight where the GM tracks you, your HP and armor once you\'ve applied their hits); hits the GM resolves on you are applied here by themselves with the same steps as 📥 Apply hit, and listed in your roll log and change log; secrets sent to you open by themselves into 🤫 Secrets; sellers the GM marks live appear on the 🌙 Night Market page with one shared stock, and your purchase is checked with the GM\'s server first, so two players can\'t both buy the last one. Your handle is your address: keep it the same as the one your GM knows. If the connection drops, codes still work.','Hits: Core p.170, 186–188 · Night Markets: Core p.338'],
  nm:['Night Markets','Only characters with the Fixer Role can roll or change a Night Market here; everyone else loads the codes the GM (or the crew\'s Fixer) sends and buys from them. Roll 1d6 twice for two categories of goods (reroll duplicates). For each, roll 1d10 for how many kinds of items, then d100 that many times on its table (reroll duplicates). Items with Quality ratings are available in every quality. This is a list of kinds of goods, not limited stock. Cyberware stalls also carry the foundations their options need, and send you to a Ripperdoc for free installation; Fashionware is installed on the spot. Whoever rolls the market can Share its code so everyone shops the same market.','Core p.337–339'],
  netrun:['Netrunning','Jacking In or Out is a NET Action. Activating or Deactivating a Program is a NET Action, and each Program can only be Activated once per Round. Attacker Programs deactivate after use. A Program at 0 REZ is Derezzed (2 NET Actions to restore); a Destroyed one is erased. Copies of a Booster stack. Net combat: your Interface + Program ATK + 1d10 vs the target\'s Interface + 1d10 or Program DEF + 1d10. Brain damage goes straight to HP, ignores armor and can\'t cause Critical Injuries. Installing a Program takes an hour.','Core p.197–206, 353'],
  shop:['Shop','The open catalog lists every item in the Core Rulebook v1.25 (errata applied) and Black Chrome v1.5 at list price; Black Chrome items are marked BC. DLC gear isn\'t here: it only comes from your GM\'s stock codes. Buying writes a Cash ledger line; cyberware writes Humanity ledger lines. Cyberware bought new includes installation (p.110). Paid-for modifiers are filled in automatically and can still be toggled or edited.','Core p.110, 340–370'],
@@ -2099,6 +2101,7 @@ function versionBanner(){
   return '';
 }
 function backupChip(){ const d=daysSince(S.lastBackup), worth=S.handle||S.items.length; if(!worth) return '';
+  if(typeof LT!=='undefined'&&ltOn()&&LT.bkLast&&Date.now()-new Date(String(LT.bkLast).split('|')[0])<864e5) return `<span class="tiny muted" title="Saved to your GM's Live Table; Export / Import → Download for your own copy">☁ Backed up</span>`;
   const late=d==null||d>7; return `<span class="tiny ${late?'neg':'muted'}" title="Download a backup from Export / Import">${d==null?'No backup yet':d===0?'Backed up today':`Last backup: ${d} day${d===1?'':'s'} ago`}</span>`; }
 function editBanner(){
   if(ui.edit) return `<div class="warnbox" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">✎ <b>Edit Mode is on.</b>
@@ -3305,7 +3308,7 @@ async function ltTick(){
     (r.ev||[]).forEach(e=>{ LT.seq=Math.max(num(LT.seq),num(e.seq)); if(e.type==='hit'&&ltHit(e.code)) ch=true; if(e.type==='sec'&&ltSecret(e.code)) ch=true; if(e.type==='req'&&ltReq(e.code)) ch=true; });
     if(r.vendors){ LT.vv=r.vv; ltMarkets(r.vendors); ch=true; }
     if(ltSold(r.sold)) ch=true;
-    ltSave(); if(ch||ltDirty) ltRender(); ltShowReq(); ltShowNew(); return r;
+    ltSave(); if(ch||ltDirty) ltRender(); ltShowReq(); ltShowNew(); if(typeof ltAutoBackup==='function') await ltAutoBackup(); return r;
   }catch(e){ LT.err='Can\'t reach the live table: '+(e&&e.message||e); ltSave(); return null; }
   finally{ ltBusy=false; } }
 function ltShowNew(){ const n=ui.ltNew||[]; if(!n.length) return; if($('#modal').classList.contains('open')){ toast(`📡 ${n[n.length-1].title}`); return; }
@@ -3317,9 +3320,11 @@ function drawLT(){ modal(`<h3>📡 Live Table ${helpBtn('live')}</h3>
   ${LT.err?`<div class="badbox small" style="margin-top:6px">⚠ ${esc(LT.err)}</div>`:''}
   ${ltOn()?`<div class="small" style="margin-top:8px">Connected as <b>${esc(S.handle||'?')}</b>. ${LT.okAt?`Last sync ${Math.round((Date.now()-LT.okAt)/1000)}s ago.`:'Connecting…'}</div>
     ${(LT.notes||[]).length?`<div class="small" style="margin-top:8px"><b>Recent</b></div>${LT.notes.slice(0,8).map(x=>`<div class="kv tiny"><span>${esc(x.title)}</span><span class="muted">${new Date(x.at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</span></div>`).join('')}`:''}
+    ${typeof bkLine==='function'?bkLine():''}
     <div class="act"><button data-act="ltleave">Leave table</button><button data-act="ltsync">⟳ Sync now</button><button class="pri" data-act="close">Close</button></div>`
    :`<div class="field" style="margin-top:8px"><label>Join code from your GM</label><textarea id="lt_in" placeholder="CPRLIVE:…" style="min-height:60px;font-family:var(--mono);font-size:11px">${''}</textarea></div>
     <div class="tiny muted">Your GM finds it in their GM Tool → 📡 Live. Your handle (<b>${esc(S.handle||'not set')}</b>) is how hits and secrets find you.</div>
+    <div class="small" style="margin-top:8px">☁ <b>Lost your character?</b> If you joined this table before, your sheet was backed up there. Paste the join code, then <button class="sm" data-act="bkrestore">☁ Restore a character</button></div>
     <div class="act"><button data-act="close">Cancel</button>${LT.u?'<button data-act="ltrejoin">Rejoin last table</button>':''}<button class="pri" data-act="ltjoin">Join</button></div>`}`); }
 async function ltJoin(code){ const o=decodeCode('CPRLIVE',code); if(!o||!o.u||!o.t){ toast('That isn\'t a Live Table join code (it starts with CPRLIVE:).'); return false; }
   if(!String(S.handle||'').trim()){ toast('Give your character a handle first (top of the Sheet tab).'); return false; }
@@ -4773,6 +4778,7 @@ function importText(txt){
 }
 function shareModal(){
   modal(`<h3>Export / Import</h3>
+   ${ltOn()?`<div class="small" style="margin-bottom:8px">☁ Also backed up to your GM's table ${LT.bkLast?`(last ${esc(bkWhen(LT.bkLast))})`:''} <button class="sm" data-act="bknow">☁ Back up now</button></div>`:''}
    <div class="row"><button class="pri" data-act="dlfile">⬇ Download file</button><button data-act="copycode">⧉ Copy code</button>
     <label class="small"><input type="checkbox" id="sh_port"> include portrait in code (makes it much longer)</label></div>
    <div class="field" style="margin-top:10px"><label>Code (paste here to import)</label><textarea id="sh_code" style="min-height:90px;font-family:var(--mono);font-size:11px"></textarea></div>
@@ -4884,6 +4890,47 @@ function reqRoll(id){ const q=reqs().find(x=>x.id===id); if(!q) return; const lk
 function ltShowReq(){ const id=ui.reqShow; if(!id) return; ui.reqShow=null; const q=reqs().find(x=>x.id===id); if(!q) return;
   if($('#modal').classList.contains('open')){ toast(`🎲 Your GM asks: ${reqTitle(q)} (button at the top)`); return; } drawReq(q); }
 Object.assign(ACT,{ reqopen:e=>{ const q=reqs().find(x=>x.id===e.dataset.k); if(q) drawReq(q); }, reqroll:e=>reqRoll(e.dataset.k) });
+/* ---------------- ☁ CLOUD BACKUPS through the GM's Live Table (last 5 per character) ---------------- */
+const BK_EVERY=5*60*1000;
+async function bkPost(u,body){ const r=await fetch(u,{method:'POST',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}); return r.json(); }
+function bkData(){ let snap=null; try{ snap=crewSnap(); }catch(e){} const o=Object.assign({},S,{snap}); if(verCmp(o.build,VERSION)<0) o.build=VERSION; return JSON.stringify(o); }
+function bkHash(t){ let h=0; for(let i=0;i<t.length;i++){ h=(h*31+t.charCodeAt(i))|0; } return t.length+':'+h; }
+function bkWhen(at){ const d=new Date(String(at||'').split('|')[0]); return isNaN(d)?'?':d.toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}); }
+async function ltBackup(force){ if(!ltOn()||!String(S.handle||'').trim()) return null; const data=bkData(), sig=bkHash(JSON.stringify(S));
+  if(!force&&sig===LT.bkSig) return {ok:true,same:true};
+  try{ const r=await bkPost(LT.u,{a:'bk_put',t:LT.t,h:S.handle,build:VERSION,data}); if(r&&r.ok){ LT.bkAt=Date.now(); LT.bkSig=sig; LT.bkLast=r.at; ltSave(); } else if(force) toast(`☁ ${(r&&r.err)||'Backup failed'}`); return r; }
+  catch(e){ if(force) toast('☁ Can\'t reach the live table right now'); return null; } }
+async function ltAutoBackup(){ if(Date.now()-num(LT.bkAt)<BK_EVERY) return; LT.bkAt=Date.now(); ltSave(); await ltBackup(false); }
+function bkLine(){ if(!ltOn()) return ''; return `<div class="small" style="margin-top:8px">☁ <b>Cloud backup</b> (saved to your GM's table, last 5 kept): ${LT.bkLast?`last saved ${esc(bkWhen(LT.bkLast))}`:'not yet'}. It saves on its own every few minutes when something changed.</div>
+  <div class="row"><button class="sm" data-act="bknow">☁ Back up now</button><button class="sm" data-act="bklist">Restore an earlier save…</button></div>`; }
+async function bkList(u,t,h){ const r=await bkPost(u,{a:'bk_list',t,h:h||''}); if(!r||!r.ok) throw new Error((r&&r.err)||'No answer'); return r.list||[]; }
+async function bkShow(u,t,h,joinAfter){ ui.bk={u,t,joinAfter}; modal('<h3>☁ Restore a character</h3><div class="small muted">Looking for backups…</div>');
+  let L=[]; try{ L=await bkList(u,t,h); }catch(e){ modal(`<h3>☁ Restore a character</h3><div class="badbox small">⚠ ${esc(e.message||e)}</div><div class="act"><button data-act="close">Close</button></div>`); return; }
+  const by={}; L.forEach(x=>{ (by[x.h]=by[x.h]||[]).push(x); });
+  modal(`<h3>☁ Restore a character</h3><div class="small">Pick a save. Your GM has to Allow it, then it replaces what's on this sheet now${S.handle?` (<b>${esc(S.handle)}</b>)`:''}.</div>
+   ${Object.keys(by).map(k=>`<div class="small" style="margin-top:8px"><b>${esc(by[k][0].name||k)}</b></div>${by[k].map((x,i)=>`<div class="kv small"><span>${esc(bkWhen(x.at))}${i===0?' <span class="tiny muted">newest</span>':''} <span class="tiny muted">v${esc(x.build||'?')} · ${Math.round(num(x.size)/1024)} KB</span></span><button class="sm ${i===0?'pri':''}" data-act="bkget" data-h="${esc(x.h)}" data-k="${esc(x.at)}">Restore</button></div>`).join('')}`).join('')||'<div class="tiny muted" style="margin-top:8px">No backups at this table yet. They start once a sheet joins the Live Table.</div>'}
+   <div class="act"><button data-act="close">Cancel</button></div>`); }
+let bkPollT=null;
+async function bkGet(h,at){ const B=ui.bk||{}; let r=null; try{ r=await bkPost(B.u,{a:'bk_ask',t:B.t,h,at}); }catch(e){}
+  if(!r||!r.ok){ toast(`☁ ${(r&&r.err)||'Can\'t reach the live table'}`); return; }
+  B.rid=r.rid; B.h=h; B.at=at; B.tries=0;
+  modal(`<h3>☁ Waiting for your GM</h3><div class="small">Your GM has to <b>Allow</b> this restore in their GM Tool. Let them know you've asked. This loads by itself once they do.</div><div class="tiny muted" style="margin-top:6px">Save from ${esc(bkWhen(at))}</div><div class="act"><button data-act="bkcancel">Cancel</button></div>`);
+  clearInterval(bkPollT); bkPollT=setInterval(bkPoll,3000); }
+async function bkPoll(){ const B=ui.bk||{}; if(!B.rid){ clearInterval(bkPollT); return; } B.tries++; if(B.tries>400){ clearInterval(bkPollT); B.rid=null; toast('☁ No answer from your GM. Try again when they\'re at the table.'); closeModal(); return; }
+  let r=null; try{ r=await bkPost(B.u,{a:'bk_poll',t:B.t,rid:B.rid}); }catch(e){ return; }
+  if(!r) return; if(r.ok&&(r.st==='wait')) return;
+  clearInterval(bkPollT); const rid=B.rid; B.rid=null;
+  if(!r.ok||r.st==='no'||r.st==='gone'||r.st==='done'){ modal(`<h3>☁ Restore</h3><div class="small">${r.st==='no'?'Your GM said no to this restore.':r.st==='gone'?'That request expired. Ask again.':esc(r.err||'That didn\'t work.')}</div><div class="act"><button data-act="close">OK</button></div>`); return; }
+  closeModal(); const before=JSON.stringify(S); importText(r.data); if(JSON.stringify(S)===before) return;
+  if(B.joinAfter&&!ltOn()){ LT=Object.assign({},{u:B.u,t:B.t,on:true,err:'',seq:null,vv:null,sig:''}); ltSave(); await ltTick(); ltStart(); }
+  LT.bkSig=bkHash(JSON.stringify(S)); ltSave(); render(); toast(`☁ Restored ${S.handle||'the character'} from ${bkWhen(B.at)}`); }
+Object.assign(ACT,{
+  bknow:async()=>{ const r=await ltBackup(true); if(r&&r.ok){ toast('☁ Backed up to your GM\'s table'); if($('#modal').classList.contains('open')) drawLT(); } },
+  bklist:()=>bkShow(LT.u,LT.t,S.handle,false),
+  bkrestore:()=>{ const o=decodeCode('CPRLIVE',($('#lt_in')||{}).value||''); if(o&&o.u&&o.t) return bkShow(o.u,o.t,'',true); if(LT.u&&LT.t) return bkShow(LT.u,LT.t,'',true); toast('Paste the join code from your GM first.'); },
+  bkget:e=>bkGet(e.dataset.h,e.dataset.k),
+  bkcancel:()=>{ clearInterval(bkPollT); if(ui.bk) ui.bk.rid=null; closeModal(); }
+});
 </script>
 </body>
 </html>
