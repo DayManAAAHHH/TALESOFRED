@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CPR Player Sheet v2.28</title>
+<title>CPR Player Sheet v2.30</title>
 <style>
 :root, [data-theme="dark"]{
   --bg:#0b0f14; --panel:#121821; --panel2:#18212c; --ink:#e3ebf2; --muted:#8ea3b5; --line:#2a3644;
@@ -1753,10 +1753,12 @@ function secretDecode(key,code){ const o=decodeCode('CPRSEC',code); if(!o||o.v!=
    Design rule: every number has ONE source. Derived values are computed,
    never stored. Humanity, IP and Cash only change through ledger lines.
    ===================================================================== */
-const VERSION = '2.28';
+const VERSION = '2.30';
 const VERSION_DATE = '2026-12-12';
 /* Every delivered update bumps VERSION and adds a line here (newest first). */
 const CHANGELOG=[
+ ['2.30','2026-12-12','📡 Live Table tools from your GM (GM Tool v1.33+): 🎁 rewards land by themselves (IP, eb, gear; cyberware and vehicles wait in a 🎁 bar for you to set up, free). ⚔ In a fight, a bar shows the turn order and buzzes when it\'s your turn (🔔 to mute). 🩹 Conditions your GM sets show at the top and their penalties come off your rolls. 📄 Handouts pop up and are kept on Lifepath & Notes. 📅 The in-game date shows on the top bar; downtime days your GM grants land on the 🛋 Downtime tab, and new months remind you that Rent and Lifestyle are due.'],
+ ['2.29','2026-12-12','🤫 Private chat with your GM (📡 Live): the 🤫 button on the top bar opens a thread only you and your GM can see. Ask for secret things, plan moves, reveal backstory; the GM\'s replies come back here, with a count on the button when something\'s new. The history is saved on your sheet and in your backups.'],
  ['2.28','2026-12-12','☁ Restoring a cloud backup now needs your GM\'s OK: pick the save, your GM clicks Allow in their GM Tool, and it loads by itself. Nobody else at the table can load your character.'],
  ['2.27','2026-12-12','☁ Cloud backups (📡 Live): while you\'re joined, your sheet saves a full backup to your GM\'s table every few minutes when something changed (the last 5 are kept), plus a ☁ Back up now button in 📡 Live and Export / Import. Lost your character to cleared browser data? Open the sheet, 📡 Live → paste the join code → ☁ Restore a character, pick the save, and once your GM clicks Allow you\'re back and rejoined.'],
  ['2.26','2026-12-12','🎲 Roll requests (📡 Live): when your GM asks for a roll (a skill, Death Save, Facedown, Humanity loss or a Role ability), a pop-up opens with a big Roll button and a box to spend LUCK first. Close it and it waits in a "🎲 Your GM asks" bar at the top of the sheet. The roll uses your real numbers (skill, wound penalty, cyberware and role bonuses, the GM\'s modifier) and the result goes straight to the GM. Skill checks: Core p.129 · Facedown: Core p.194.'],
@@ -1836,7 +1838,7 @@ const HELP = {
  BODY:['Body','Averaged with WILL to set Hit Points. Your Death Save equals your BODY.','Core p.79'],
  EMP:['Empathy','EMP is not edited directly once play starts. It follows your Humanity: every time the ten\'s place of your Humanity changes, EMP becomes that ten\'s place (50 Humanity = EMP 5, 46 Humanity = EMP 4). The number under the box is your original EMP from character creation, which never changes.','Core p.80, 229'],
  bcnm:['Black Chrome Night Markets','Six ready-made Night Markets, each with its Fixer, schedule, location, invite rules, security, and a map of themed stalls. The book doesn\'t list each stall\'s stock, so this sheet stocks every stall with 1d10 kinds of goods that fit its theme (the same count as Core p.338), drawn from Core and Black Chrome. Like any Night Market, it\'s a list of kinds of goods, not limited stock. The GM can reroll, remove or add items, then Share the code.','Black Chrome p.131–155; Core p.337–339'],
- live:['Live Table','☁ Backups: while joined, your full sheet is saved to the GM\'s table every few minutes when something changed (last 5 kept), or right away with ☁ Back up now. To restore after clearing your browser: 📡 Live → paste the join code → ☁ Restore a character. Restoring needs your GM to click Allow in their GM Tool, so ask them when you do it. When the GM asks for a roll, a pop-up opens (Roll, with LUCK to spend first); if you close it, it waits in the 🎲 Your GM asks bar at the top until you roll. The GM sees the result, and whether it beat their DV; you only see the DV if they chose to show it. Your GM runs a Live Table from their GM Tool (their own Google Apps Script). Paste the join code under 📡 Live. While joined: every roll you make shows on the GM\'s 🎲 Player rolls feed (attack rolls load straight into the GM\'s attack form, then your damage roll), every few seconds your sheet reports your numbers to the GM\'s Crew page (and, in a fight where the GM tracks you, your HP and armor once you\'ve applied their hits); hits the GM resolves on you are applied here by themselves with the same steps as 📥 Apply hit, and listed in your roll log and change log; secrets sent to you open by themselves into 🤫 Secrets; sellers the GM marks live appear on the 🌙 Night Market page with one shared stock, and your purchase is checked with the GM\'s server first, so two players can\'t both buy the last one. Your handle is your address: keep it the same as the one your GM knows. If the connection drops, codes still work.','Hits: Core p.170, 186–188 · Night Markets: Core p.338'],
+ live:['Live Table','Your GM can also send rewards (they land on your sheet; cyberware and vehicles wait in a 🎁 bar for you to set up, free), conditions (shown at the top, penalty added to your rolls), handouts (kept on Lifepath & Notes), the in-game date and downtime days, and in a fight a turn bar that beeps on your turn (🔔 mutes it). 🤫 on the top bar is a private chat with your GM: other players never see it. ☁ Backups: while joined, your full sheet is saved to the GM\'s table every few minutes when something changed (last 5 kept), or right away with ☁ Back up now. To restore after clearing your browser: 📡 Live → paste the join code → ☁ Restore a character. Restoring needs your GM to click Allow in their GM Tool, so ask them when you do it. When the GM asks for a roll, a pop-up opens (Roll, with LUCK to spend first); if you close it, it waits in the 🎲 Your GM asks bar at the top until you roll. The GM sees the result, and whether it beat their DV; you only see the DV if they chose to show it. Your GM runs a Live Table from their GM Tool (their own Google Apps Script). Paste the join code under 📡 Live. While joined: every roll you make shows on the GM\'s 🎲 Player rolls feed (attack rolls load straight into the GM\'s attack form, then your damage roll), every few seconds your sheet reports your numbers to the GM\'s Crew page (and, in a fight where the GM tracks you, your HP and armor once you\'ve applied their hits); hits the GM resolves on you are applied here by themselves with the same steps as 📥 Apply hit, and listed in your roll log and change log; secrets sent to you open by themselves into 🤫 Secrets; sellers the GM marks live appear on the 🌙 Night Market page with one shared stock, and your purchase is checked with the GM\'s server first, so two players can\'t both buy the last one. Your handle is your address: keep it the same as the one your GM knows. If the connection drops, codes still work.','Hits: Core p.170, 186–188 · Night Markets: Core p.338'],
  nm:['Night Markets','Only characters with the Fixer Role can roll or change a Night Market here; everyone else loads the codes the GM (or the crew\'s Fixer) sends and buys from them. Roll 1d6 twice for two categories of goods (reroll duplicates). For each, roll 1d10 for how many kinds of items, then d100 that many times on its table (reroll duplicates). Items with Quality ratings are available in every quality. This is a list of kinds of goods, not limited stock. Cyberware stalls also carry the foundations their options need, and send you to a Ripperdoc for free installation; Fashionware is installed on the spot. Whoever rolls the market can Share its code so everyone shops the same market.','Core p.337–339'],
  netrun:['Netrunning','Jacking In or Out is a NET Action. Activating or Deactivating a Program is a NET Action, and each Program can only be Activated once per Round. Attacker Programs deactivate after use. A Program at 0 REZ is Derezzed (2 NET Actions to restore); a Destroyed one is erased. Copies of a Booster stack. Net combat: your Interface + Program ATK + 1d10 vs the target\'s Interface + 1d10 or Program DEF + 1d10. Brain damage goes straight to HP, ignores armor and can\'t cause Critical Injuries. Installing a Program takes an hour.','Core p.197–206, 353'],
  shop:['Shop','The open catalog lists every item in the Core Rulebook v1.25 (errata applied) and Black Chrome v1.5 at list price; Black Chrome items are marked BC. DLC gear isn\'t here: it only comes from your GM\'s stock codes. Buying writes a Cash ledger line; cyberware writes Humanity ledger lines. Cyberware bought new includes installation (p.110). Paid-for modifiers are filled in automatically and can still be toggled or edited.','Core p.110, 340–370'],
@@ -2043,7 +2045,7 @@ function checkRoll(label, base, extras, noCrit){
   else if(r1===10){ r2=d(10); total+=r2; crit='CRITICAL SUCCESS'; }
   else if(r1===1 && ui.pendingMeta && ui.pendingMeta.kind==='atk' && caVal('fumble')){ crit='Rolled a 1: no Critical Failure (Fumble Recovery, p.146)'; }
   else if(r1===1){ r2=d(10); total-=r2; crit='CRITICAL FAILURE'; }
-  extras=(extras||[]).slice(); if(S.grappled && !noCrit) extras.push(['in a Grapple',-2]);
+  extras=(extras||[]).slice(); if(S.grappled && !noCrit) extras.push(['in a Grapple',-2]); if(!noCrit) (S.conds||[]).forEach(x=>{ if(num(x.mod)&&x.key!=='grappled') extras.push([x.name,num(x.mod)]); });
   let mods=0; extras.forEach(e=>{ total+=e[1]; mods+=e[1]; });
   let text = `${base} + d10[${r1}]`;
   if(r2!=null) text += ` ${r1===10?'+':'-'} d10[${r2}]`;
@@ -2134,9 +2136,9 @@ function topBar(){
    <select data-act="theme" aria-label="Theme">
     ${[['dark','Dark'],['light','Light (paper)'],['cb','Colorblind-safe'],['hc','High contrast']].map(([v,n])=>`<option value="${v}" ${S.theme===v?'selected':''}>${n}</option>`).join('')}
    </select>
-   ${ltChip()}<button data-act="share">⇄ Export / Import</button>${backupChip()}
+   ${typeof calChipP==='function'?calChipP():''}${ltChip()}${typeof chatChipP==='function'?chatChipP():''}<button data-act="share">⇄ Export / Import</button>${backupChip()}
    <button class="sm" data-act="whatsnew" title="Version and what's new">v${VERSION}</button>
-  </div>${typeof reqBar==='function'?reqBar():''}`;
+  </div>${typeof reqBar==='function'?reqBar():''}${typeof liveBars==='function'?liveBars():''}`;
 }
 
 /* ---------- SHEET PAGE ---------- */
@@ -3305,10 +3307,10 @@ async function ltTick(){
     const r=await ltPost(req); if(!r||!r.ok){ LT.err=(r&&r.err)||'No answer'; ltSave(); ltRender(); return r; }
     const was=!!LT.err; LT.err=''; LT.okAt=Date.now(); if(req.st) LT.sig=sig; if(ro.length){ const sent=new Set(ro.map(x=>x.id)); LT.rollOut=(LT.rollOut||[]).filter(x=>!sent.has(x.id)); } let ch=was;
     if(first) LT.seq=num(r.seq);
-    (r.ev||[]).forEach(e=>{ LT.seq=Math.max(num(LT.seq),num(e.seq)); if(e.type==='hit'&&ltHit(e.code)) ch=true; if(e.type==='sec'&&ltSecret(e.code)) ch=true; if(e.type==='req'&&ltReq(e.code)) ch=true; });
+    (r.ev||[]).forEach(e=>{ LT.seq=Math.max(num(LT.seq),num(e.seq)); if(e.type==='hit'&&ltHit(e.code)) ch=true; if(e.type==='sec'&&ltSecret(e.code)) ch=true; if(e.type==='req'&&ltReq(e.code)) ch=true; if(e.type==='msg'&&typeof ltChat==='function'&&ltChat(e.code)) ch=true; if(typeof ltReward==='function'){ if(e.type==='reward'&&ltReward(e.code)) ch=true; if(e.type==='conds'&&ltConds(e.code)) ch=true; if(e.type==='turn'&&ltTurn(e.code)) ch=true; if(e.type==='handout'&&ltHandout(e.code)) ch=true; if(e.type==='cal'&&ltCal(e.code)) ch=true; if(e.type==='dt'&&ltDt(e.code)) ch=true; } });
     if(r.vendors){ LT.vv=r.vv; ltMarkets(r.vendors); ch=true; }
     if(ltSold(r.sold)) ch=true;
-    ltSave(); if(ch||ltDirty) ltRender(); ltShowReq(); ltShowNew(); if(typeof ltAutoBackup==='function') await ltAutoBackup(); return r;
+    ltSave(); if(ch||ltDirty) ltRender(); ltShowReq(); if(typeof ltShowHo==='function') ltShowHo(); ltShowNew(); if(typeof ltAutoBackup==='function') await ltAutoBackup(); return r;
   }catch(e){ LT.err='Can\'t reach the live table: '+(e&&e.message||e); ltSave(); return null; }
   finally{ ltBusy=false; } }
 function ltShowNew(){ const n=ui.ltNew||[]; if(!n.length) return; if($('#modal').classList.contains('open')){ toast(`📡 ${n[n.length-1].title}`); return; }
@@ -3911,6 +3913,7 @@ function performBuy(){
   }
   if(b.cc&&S.cc){ (S.cc.got=S.cc.got||{})[b.cc]=true; }
   if(b.stock){ const e=stockEntry(b.stock); if(e && e.qty!=null) e.qty=Math.max(0,num(e.qty)-qty); }
+  if(b.gift&&ui.giftK){ S.gifts=(S.gifts||[]).filter(x=>x.k!==ui.giftK); ui.giftK=null; }
   ui.buy=null; closeModal(); commit();
   toast(`${c.cat==='Cyberware'||c.cat==='Vehicle Upgrade'?'Installed':'Added'}: ${c.cat==='Vehicle Upgrade'?c.n+' on ':''}${made.map(m=>m.name).filter((v,i,a)=>a.indexOf(v)===i).join(', ')}`);
 }
@@ -3936,7 +3939,7 @@ function pageNotes(){
      ${LIFEPATH.map(([k,l])=>`<div class="field"><label>${esc(l)}</label><textarea data-bind="notes.lp.${k}">${esc(n.lp[k]||'')}</textarea></div>`).join('')}
    </div></div>
    <div>
-    ${secretsPanel()}
+    ${secretsPanel()}${typeof handoutsPanel==='function'?handoutsPanel():''}
     <div class="pn"><div class="ph">Life & Contacts</div><div class="pb">
      <div class="lp">
       <div class="field"><label>Housing</label><textarea data-bind="notes.housing">${esc(n.housing)}</textarea></div>
@@ -4930,6 +4933,81 @@ Object.assign(ACT,{
   bkrestore:()=>{ const o=decodeCode('CPRLIVE',($('#lt_in')||{}).value||''); if(o&&o.u&&o.t) return bkShow(o.u,o.t,'',true); if(LT.u&&LT.t) return bkShow(LT.u,LT.t,'',true); toast('Paste the join code from your GM first.'); },
   bkget:e=>bkGet(e.dataset.h,e.dataset.k),
   bkcancel:()=>{ clearInterval(bkPollT); if(ui.bk) ui.bk.rid=null; closeModal(); }
+});
+/* ---------------- 🤫 PRIVATE CHAT with the GM (📡 Live) ---------------- */
+function chatT(){ if(!Array.isArray(S.chat)) S.chat=[]; return S.chat; }
+function ltChat(code){ let o=null; try{ o=JSON.parse(code); }catch(e){} if(!o||!o.id||!o.text) return false; const T=chatT(); if(T.some(m=>m.id===o.id)) return false;
+  T.push({id:o.id,from:'gm',text:String(o.text),at:o.at||new Date().toISOString()}); if(T.length>300) T.splice(0,T.length-300);
+  const open=$('#modal').classList.contains('open')&&$('#chat_box');
+  if(open) setTimeout(()=>drawChatP(),0); else { LT.chatUnread=num(LT.chatUnread)+1; toast(`🤫 GM: ${String(o.text).slice(0,60)}${String(o.text).length>60?'…':''}`); }
+  return true; }
+function chatChipP(){ if(!ltOn()&&!chatT().length) return ''; const n=num(LT.chatUnread); return `<button class="sm ${n?'pri':''}" data-act="chatp" title="Private chat with your GM">🤫${n?' '+n:''}</button>`; }
+function drawChatP(){ const keep=($('#chat_in')||{}).value||''; LT.chatUnread=0; ltSave(); const pend=new Set((LT.rollOut||[]).filter(x=>x.kind==='msg').map(x=>x.id));
+  modal(`<h3>🤫 Private chat with your GM</h3>
+   ${ltOn()?'':'<div class="badbox small">Join your GM\'s 📡 Live Table to send and get messages.</div>'}
+   <div id="chat_box" style="max-height:360px;overflow:auto;margin-top:6px;padding:4px;border:1px solid var(--line,#333);border-radius:6px">${chatT().map(m=>`<div style="display:flex;${m.from==='me'?'justify-content:flex-end':''};margin:3px 0"><div class="${m.from==='me'?'rollres':'item'} small" style="max-width:80%;padding:5px 8px;white-space:pre-wrap">${esc(m.text)}<div class="tiny muted" style="text-align:right">${m.from==='me'?'You':'GM'} · ${esc(new Date(m.at).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))}${m.from==='me'&&pend.has(m.id)?' · sending…':''}</div></div></div>`).join('')||'<div class="tiny muted">Ask your GM anything here: secret plans, "can I lift his wallet?", backstory. Only your GM sees it, not the other players.</div>'}</div>
+   <div class="row" style="margin-top:6px;align-items:flex-end"><textarea id="chat_in" placeholder="Only your GM sees this" style="flex:1;min-height:44px">${esc(keep)}</textarea><button class="pri" data-act="chatpsend" ${ltOn()?'':'disabled'}>Send</button></div>
+   <div class="act"><button data-act="close">Close</button></div>`);
+  const b=$('#chat_box'); if(b) b.scrollTop=b.scrollHeight; const i=$('#chat_in'); if(i) i.focus(); }
+function chatSendP(text){ text=String(text||'').trim(); if(!text||!ltOn()) return false; const m={id:uid(),from:'me',text,at:new Date().toISOString()}; chatT().push(m);
+  LT.rollOut=(LT.rollOut||[]).concat([{id:m.id,at:m.at,kind:'msg',msg:text,label:'',total:'',text:''}]).slice(-40); ltSave(); save(); return true; }
+Object.assign(ACT,{ chatp:()=>drawChatP(), chatpsend:()=>{ if(!chatSendP(($('#chat_in')||{}).value)) return; $('#chat_in').value=''; drawChatP(); ltKick(); render(); } });
+document.addEventListener('keydown',ev=>{ if(ev.key==='Enter'&&!ev.shiftKey&&ev.target&&ev.target.id==='chat_in'){ ev.preventDefault(); const b=document.querySelector('[data-act=chatpsend]'); if(b) b.click(); } });
+/* ================= 📡 TABLE TOOLS (player side): rewards, turn alerts, conditions, handouts, calendar ================= */
+function rwNeedsSetup(c){ return !c||c.cat==='Cyberware'||c.cat==='Vehicle'||c.cat==='Vehicle Upgrade'||c.choose||c.skillChip; }
+function giftQ(){ if(!Array.isArray(S.gifts)) S.gifts=[]; return S.gifts; }
+function rwGiveCat(id,qty){ const c=CAT_BY_ID[id]; if(!c) return null; const keep=ui.buy; ui.buy={id,how:'new',quality:'std',qty,hl:'avg',pay:false,gift:true};
+  try{ performBuy(); }catch(e){ ui.buy=keep; return null; } return c.n; }
+function ltReward(code){ let r=null; try{ r=JSON.parse(code); }catch(e){} if(!r||!r.id) return false; S.rwSeen=S.rwSeen||[]; if(S.rwSeen.includes(r.id)) return false; S.rwSeen.push(r.id); S.rwSeen=S.rwSeen.slice(-100);
+  const why=r.why?`: ${r.why}`:'', lines=[];
+  if(num(r.ip)>0){ S.ip.push({id:uid(),date:today(),kind:'earn',amount:num(r.ip),label:`From your GM${why}`}); lines.push(`+${r.ip} IP`); }
+  if(num(r.eb)){ S.cash.push({id:uid(),date:today(),amount:num(r.eb),label:`Reward from your GM${why}`}); lines.push(`${num(r.eb)>0?'+':''}${r.eb}eb`); }
+  (r.custom||[]).forEach(x=>{ S.items.push({id:uid(),type:'Gear',name:x.name,desc:x.note||'',source:'Reward from your GM',qty:1,equipped:true,mods:[]}); lines.push(`🎁 ${x.name}`); });
+  (r.items||[]).forEach(x=>{ const c=CAT_BY_ID[x.id], q=Math.max(1,num(x.qty));
+    if(!c){ lines.push(`(an item this sheet doesn't know: ${x.id})`); return; }
+    if(rwNeedsSetup(c)){ giftQ().push({k:uid(),id:x.id,qty:q,why:r.why||''}); lines.push(`🎁 ${q>1?q+'× ':''}${c.n}: set it up from the 🎁 bar at the top (free)`); return; }
+    const n=rwGiveCat(x.id,q); lines.push(n?`🎁 ${q>1?q+'× ':''}${n} (in your gear)`:`🎁 ${c.n}: couldn't add it automatically, ask your GM`); });
+  ui.why=`Reward from GM${why}`; ui.whyAt=Date.now(); ltNote(`🎁 Reward from your GM${why}`,lines); return true; }
+function ltConds(code){ let o=null; try{ o=JSON.parse(code); }catch(e){} if(!o||!Array.isArray(o.list)) return false; const old=new Set((S.conds||[]).map(x=>x.id));
+  S.conds=o.list; const gr=o.list.some(x=>x.key==='grappled');
+  if(gr&&!S.grappled){ S.grappled=true; S.grappledByGM=true; } if(!gr&&S.grappledByGM){ S.grappled=false; S.grappledByGM=false; }
+  const added=o.list.filter(x=>!old.has(x.id)); if(added.length){ ui.why='Condition from GM'; ui.whyAt=Date.now(); toast(`🩹 ${added.map(x=>x.name+(num(x.mod)?` (${x.mod})`:'')).join(', ')}`); }
+  return true; }
+function ltTurn(code){ let o=null; try{ o=JSON.parse(code); }catch(e){} if(!o) return false; const prev=LT.turn||{}; LT.turn=o;
+  const me=hkey(S.handle); if(o.on&&hkey(o.cur)===me&&(hkey(prev.cur)!==me||prev.round!==o.round)){ ltBeep(); toast(`⚔ Your turn: Round ${o.round}`); }
+  return true; }
+function hkey(h){ return String(h||'').trim().toLowerCase(); }
+function ltBeep(){ if(LT.mute) return; try{ const A=window.AudioContext||window.webkitAudioContext; if(!A) return; const a=new A(), o=a.createOscillator(), g=a.createGain(); o.type='square'; o.frequency.value=660; g.gain.value=0.06; o.connect(g); g.connect(a.destination); o.start(); o.frequency.setValueAtTime(880,a.currentTime+0.12); o.stop(a.currentTime+0.28); setTimeout(()=>{ try{ a.close(); }catch(e){} },600); }catch(e){} }
+function hoList(){ if(!Array.isArray(S.handouts)) S.handouts=[]; return S.handouts; }
+function ltHandout(code){ let o=null; try{ o=JSON.parse(code); }catch(e){} if(!o||!o.id||hoList().some(x=>x.id===o.id)) return false;
+  if(o.url&&!/^https?:\/\//i.test(o.url)) o.url=''; if(o.img&&!/^data:image\//.test(o.img)) o.img='';
+  hoList().unshift(o); ui.hoShow=o.id; return true; }
+function hoView(o){ const st={letter:'background:#f3ead7;color:#2b2318;font-family:Georgia,serif;padding:14px;border-radius:4px',shard:'background:#07140f;color:#4dff9a;font-family:var(--mono,monospace);padding:12px;border:1px solid #1d6b45;border-radius:6px',news:'background:#eee;color:#111;font-family:Georgia,serif;padding:12px;border-top:4px double #111',plain:''}[o.style||'plain']||'';
+  return `<div style="${st}">${o.title?`<div style="font-weight:bold;font-size:1.15em;margin-bottom:6px">${o.style==='shard'?'&gt; ':''}${esc(o.title)}</div>`:''}${o.text?`<div style="white-space:pre-wrap">${esc(o.text)}</div>`:''}${o.img?`<img src="${o.img}" style="max-width:100%;margin-top:8px;border-radius:4px">`:''}${o.url?`<a href="${esc(o.url)}" target="_blank" rel="noopener"><img src="${esc(o.url)}" style="max-width:100%;margin-top:8px;border-radius:4px" alt="Picture from your GM (tap to open)"></a>`:''}</div>`; }
+function drawHo(id){ const o=hoList().find(x=>x.id===id); if(!o) return; modal(`<h3>📄 ${o.title?esc(o.title):'Handout from your GM'}</h3>${hoView(o)}<div class="tiny muted" style="margin-top:6px">Kept under 📄 Handouts on Lifepath & Notes.</div><div class="act"><button class="pri" data-act="close">OK</button></div>`); }
+function handoutsPanel(){ const L=hoList(); if(!L.length) return '';
+  return `<div class="pn"><div class="ph">📄 Handouts<span class="r tiny muted">from your GM</span></div><div class="pb">${L.map(o=>`<div class="kv small"><span>${o.style==='shard'?'💾':o.style==='news'?'📰':o.style==='letter'?'📜':'📄'} ${esc(o.title||'(untitled)')}</span><span><span class="tiny muted">${esc(new Date(o.at).toLocaleDateString([],{month:'short',day:'numeric'}))}</span> <button class="sm" data-act="hoopen" data-k="${o.id}">Read</button> <button class="sm" data-act="hodel" data-k="${o.id}">✕</button></span></div>`).join('')}</div></div>`; }
+function ltCal(code){ let o=null; try{ o=JSON.parse(code); }catch(e){} if(!o||!o.date) return false; S.gameDate=o.date;
+  if(o.newMonth){ const rl=dtRent(); ltNote('📅 New month: Rent and Lifestyle are due',[`Rent ${rl.rent||'—'}eb + Lifestyle ${rl.life||'—'}eb (from your Lifepath & Notes page). Pay from 🛋 Downtime or add it in Ledgers.`,'Skip Lifestyle and you have one week before Death Saves start (Core p.377).']); }
+  return true; }
+function ltDt(code){ let o=null; try{ o=JSON.parse(code); }catch(e){} if(!o||!o.id) return false; S.dtSeen=S.dtSeen||[]; if(S.dtSeen.includes(o.id)) return false; S.dtSeen.push(o.id); S.dtSeen=S.dtSeen.slice(-50);
+  const d=Math.max(0,nf(o.days)); if(!d) return false; const c=dtCur();
+  if(c){ c.days=nf(c.days)+d; (c.log=c.log||[]).push({t:new Date().toISOString(),what:`+${dtFmt(d)} from your GM${o.why?': '+o.why:''}`}); }
+  else DT().cur={id:uid(),label:o.why||'Downtime from your GM',days:d,used:0,healFrac:0,paidMonths:0,start:new Date().toISOString(),log:[]};
+  ui.why='Downtime from GM'; ui.whyAt=Date.now(); ltNote(`🛋 ${dtFmt(d)} of downtime`,[`${o.why?o.why+'. ':''}Spend it on the 🛋 Downtime tab.`]); return true; }
+function calChipP(){ if(!S.gameDate) return ''; const x=new Date(S.gameDate+'T12:00:00'); return `<span class="tiny muted" title="In-game date from your GM">📅 ${esc(isNaN(x)?S.gameDate:x.toLocaleDateString([],{weekday:'short',month:'short',day:'numeric',year:'numeric'}))}</span>`; }
+function liveBars(){ let h=''; const T=LT.turn, me=hkey(S.handle);
+  if(ltOn()&&T&&T.on){ const mine=hkey(T.cur)===me, next=hkey(T.next)===me;
+    h+=`<div class="${mine?'badbox':'warnbox'} small" style="margin:6px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap">${mine?`<b style="font-size:1.2em">⚔ YOUR TURN</b>`:next?'<b>⏭ You\'re up next</b>':'<b>⚔ Combat</b>'} <span>Round ${T.round}</span>
+      <span class="tiny">${(T.order||[]).map(n=>hkey(n)===hkey(T.cur)?`<b>▶ ${esc(n)}</b>`:esc(n)).join(' · ')}${T.cur==='…'?' · <b>▶ …</b>':''}</span><span class="spacer"></span><button class="sm" data-act="ltmute" title="Turn the beep ${LT.mute?'on':'off'}">${LT.mute?'🔇':'🔔'}</button></div>`; }
+  const C=S.conds||[]; if(C.length) h+=`<div class="warnbox small" style="margin:6px 0">🩹 ${C.map(x=>`<span class="chip" title="${esc(x.note||'')}">${esc(x.name)}${num(x.mod)?` ${x.mod>0?'+':''}${x.mod} to rolls`:''}${x.left!=null?` · ${x.left} round${x.left===1?'':'s'} left`:''}</span>`).join(' ')} ${C.some(x=>x.note)?'<span class="tiny muted">(hover or tap for what it does)</span>':''}</div>`;
+  const G=giftQ(); if(G.length) h+=`<div class="warnbox small" style="margin:6px 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><b>🎁 From your GM, ready to set up (free):</b>${G.map(x=>`<button class="pri sm" data-act="giftopen" data-k="${x.k}">${esc((CAT_BY_ID[x.id]||{}).n||x.id)}${x.qty>1?' ×'+x.qty:''}</button>`).join('')}</div>`;
+  return h; }
+function ltShowHo(){ const id=ui.hoShow; if(!id) return; ui.hoShow=null; if($('#modal').classList.contains('open')){ toast('📄 A handout from your GM: see Lifepath & Notes → 📄 Handouts'); return; } drawHo(id); }
+Object.assign(ACT,{
+  hoopen:e=>drawHo(e.dataset.k), hodel:e=>{ if(!confirm('Delete this handout from your sheet?')) return; S.handouts=hoList().filter(x=>x.id!==e.dataset.k); commit(); },
+  ltmute:()=>{ LT.mute=!LT.mute; ltSave(); render(); },
+  giftopen:e=>{ const g=giftQ().find(x=>x.k===e.dataset.k); if(!g) return; ui.giftK=g.k; openBuy(g.id,{pay:false,qty:g.qty,gift:true}); }
 });
 </script>
 </body>
