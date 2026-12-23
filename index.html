@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CPR Player Sheet v2.31</title>
+<title>CPR Player Sheet v2.32</title>
 <style>
 :root, [data-theme="dark"]{
   --bg:#0b0f14; --panel:#121821; --panel2:#18212c; --ink:#e3ebf2; --muted:#8ea3b5; --line:#2a3644;
@@ -1753,10 +1753,11 @@ function secretDecode(key,code){ const o=decodeCode('CPRSEC',code); if(!o||o.v!=
    Design rule: every number has ONE source. Derived values are computed,
    never stored. Humanity, IP and Cash only change through ledger lines.
    ===================================================================== */
-const VERSION = '2.31';
+const VERSION = '2.32';
 const VERSION_DATE = '2026-12-12';
 /* Every delivered update bumps VERSION and adds a line here (newest first). */
 const CHANGELOG=[
+ ['2.32','2026-12-23','📡 Live Table checks in every 10 seconds, and after an error it waits longer between tries (up to a minute), so a busy table recovers instead of getting flooded. Rolls, purchases and messages you send still go right away.'],
  ['2.31','2026-12-23','📇 Contacts rolodex (Lifepath & Notes): one card per contact with what they do, where to find them, notes, a picture and a favors ledger (who owes whom, ✓ when settled). Search and A–Z tabs once you have a few. Your old Contacts notes were split into cards automatically, and the original text is kept underneath. Your GM can send you contact cards over 📡 Live.'],
  ['2.30','2026-12-12','📡 Live Table tools from your GM (GM Tool v1.33+): 🎁 rewards land by themselves (IP, eb, gear; cyberware and vehicles wait in a 🎁 bar for you to set up, free). ⚔ In a fight, a bar shows the turn order and buzzes when it\'s your turn (🔔 to mute). 🩹 Conditions your GM sets show at the top and their penalties come off your rolls. 📄 Handouts pop up and are kept on Lifepath & Notes. 📅 The in-game date shows on the top bar; downtime days your GM grants land on the 🛋 Downtime tab, and new months remind you that Rent and Lifestyle are due.'],
  ['2.29','2026-12-12','🤫 Private chat with your GM (📡 Live): the 🤫 button on the top bar opens a thread only you and your GM can see. Ask for secret things, plan moves, reveal backstory; the GM\'s replies come back here, with a count on the button when something\'s new. The history is saved on your sheet and in your backups.'],
@@ -3273,13 +3274,14 @@ const DT_ACTS=({
 });
 document.addEventListener('change',ev=>{ const el=ev.target; if(el.dataset&&el.dataset.dthustle&&el.value){ const v=num(el.value); el.value=''; doHustle(el.dataset.dthustle,v); } });
 /* ---------------- 📡 LIVE TABLE (player side; the GM's own Google Apps Script relays everything) ---------------- */
-const LT_KEY='cpr2-live', LT_POLL=7000;
+const LT_KEY='cpr2-live', LT_POLL=10000; let ltFails=0, ltWaitUntil=0;
 let LT=(()=>{ try{ return JSON.parse(localStorage.getItem(LT_KEY))||{}; }catch(e){ return {}; } })();
 function ltSave(){ try{ localStorage.setItem(LT_KEY,JSON.stringify(LT)); }catch(e){} }
 function ltOn(){ return !!(LT.on&&LT.u&&LT.t); }
 async function ltPost(body){ const r=await fetch(LT.u,{method:'POST',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}); return r.json(); }
 let ltTimer=null, ltBusy=false, ltKickT=null, ltDirty=false, ltN=0;
-function ltStart(){ if(ltTimer) clearInterval(ltTimer); ltTimer=ltOn()?setInterval(()=>{ ltN++; if(document.hidden&&ltN%4) return; ltTick(); },LT_POLL):null; }
+function ltStart(){ if(ltTimer) clearInterval(ltTimer); ltTimer=ltOn()?setInterval(()=>{ ltN++; if(document.hidden&&ltN%4) return; if(Date.now()<ltWaitUntil) return; ltTick(); },LT_POLL):null; }
+function ltFailed(){ ltFails++; ltWaitUntil=Date.now()+Math.min(60000,LT_POLL*Math.pow(2,ltFails-1)); }
 function ltKick(){ if(!ltOn()) return; clearTimeout(ltKickT); ltKickT=setTimeout(()=>ltTick(),500); }
 function ltRender(){ const a=document.activeElement; if(a&&a.closest&&a.closest('#app')&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.type!=='checkbox'){ ltDirty=true; save(); return; } ltDirty=false; commit(); }
 function ltNote(title,lines){ LT.notes=[{at:new Date().toISOString(),title,lines}].concat(LT.notes||[]).slice(0,20); ui.ltNew=(ui.ltNew||[]).concat([{title,lines}]); }
@@ -3306,14 +3308,15 @@ async function ltTick(){
   try{ if(!String(S.handle||'').trim()){ LT.err='Give your character a handle first: that\'s how the GM\'s hits find you.'; ltSave(); return null; }
     const first=LT.seq==null, snap=crewSnap(), sig=JSON.stringify(Object.assign({},snap,{at:0}))+JSON.stringify(S.hitsApplied||[]);
     const req={a:'sync',t:LT.t,h:S.handle,since:first?1e15:LT.seq,vv:LT.vv==null?-1:LT.vv}; if(sig!==LT.sig||first) req.st={h:S.handle,snap,ha:S.hitsApplied||[]}; const ro=(LT.rollOut||[]).slice(0,20); if(ro.length) req.rolls=ro;
-    const r=await ltPost(req); if(!r||!r.ok){ LT.err=(r&&r.err)||'No answer'; ltSave(); ltRender(); return r; }
+    const r=await ltPost(req); if(!r||!r.ok){ ltFailed(); LT.err=(r&&r.err)||'No answer'; ltSave(); ltRender(); return r; }
+    ltFails=0; ltWaitUntil=0;
     const was=!!LT.err; LT.err=''; LT.okAt=Date.now(); if(req.st) LT.sig=sig; if(ro.length){ const sent=new Set(ro.map(x=>x.id)); LT.rollOut=(LT.rollOut||[]).filter(x=>!sent.has(x.id)); } let ch=was;
     if(first) LT.seq=num(r.seq);
     (r.ev||[]).forEach(e=>{ LT.seq=Math.max(num(LT.seq),num(e.seq)); if(e.type==='hit'&&ltHit(e.code)) ch=true; if(e.type==='sec'&&ltSecret(e.code)) ch=true; if(e.type==='req'&&ltReq(e.code)) ch=true; if(e.type==='msg'&&typeof ltChat==='function'&&ltChat(e.code)) ch=true; if(typeof ltReward==='function'){ if(e.type==='contact'&&typeof ltContact==='function'&&ltContact(e.code)) ch=true; if(e.type==='reward'&&ltReward(e.code)) ch=true; if(e.type==='conds'&&ltConds(e.code)) ch=true; if(e.type==='turn'&&ltTurn(e.code)) ch=true; if(e.type==='handout'&&ltHandout(e.code)) ch=true; if(e.type==='cal'&&ltCal(e.code)) ch=true; if(e.type==='dt'&&ltDt(e.code)) ch=true; } });
     if(r.vendors){ LT.vv=r.vv; ltMarkets(r.vendors); ch=true; }
     if(ltSold(r.sold)) ch=true;
     ltSave(); if(ch||ltDirty) ltRender(); ltShowReq(); if(typeof ltShowHo==='function') ltShowHo(); ltShowNew(); if(typeof ltAutoBackup==='function') await ltAutoBackup(); return r;
-  }catch(e){ LT.err='Can\'t reach the live table: '+(e&&e.message||e); ltSave(); return null; }
+  }catch(e){ ltFailed(); LT.err='Can\'t reach the live table: '+(e&&e.message||e); ltSave(); return null; }
   finally{ ltBusy=false; } }
 function ltShowNew(){ const n=ui.ltNew||[]; if(!n.length) return; if($('#modal').classList.contains('open')){ toast(`📡 ${n[n.length-1].title}`); return; }
   ui.ltNew=[]; modal(`<h3>📡 From your GM</h3>${n.map(x=>`<div class="rollres small" style="white-space:pre-wrap;margin-top:6px"><b>${esc(x.title)}</b>\n${(x.lines||[]).map(esc).join('\n')}</div>`).join('')}<div class="act"><button class="pri" data-act="close">OK</button></div>`); }
