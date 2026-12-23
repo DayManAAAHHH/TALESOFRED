@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CPR Player Sheet v2.32</title>
+<title>CPR Player Sheet v2.35</title>
 <style>
 :root, [data-theme="dark"]{
   --bg:#0b0f14; --panel:#121821; --panel2:#18212c; --ink:#e3ebf2; --muted:#8ea3b5; --line:#2a3644;
@@ -213,6 +213,17 @@ const AMMO = [
 AMMO.forEach(([k,cost,cals,desc,pg])=>add({id:'am-'+k.toLowerCase().replace(/[^a-z]/g,''),n:k+' Ammunition',cat:'Ammunition',cost,pg,ammoKind:k,calibers:cals,
   desc:`${desc} Available for: ${cals.join(', ')}. Price is per 10 rounds; Grenades and Rockets are bought one at a time (p.344).`}));
 
+/* ---------- FIFE'S DIVE KIT (Tales of the RED: Street Stories p.57–58) — the book gives no prices, so they're listed at 0eb ---------- */
+add({id:'ss-drysuit',n:'Dry Suit',cat:'Armor',cost:0,pg:null,sp:7,pen:0,fixedLoc:'Body',
+  desc:'SP 7, body only. Armor Penalty: None. A sealed diving suit from Fife\'s gear rack, one per Edgerunner (Tales of the RED: Street Stories p.57–58). The book gives no price.'});
+add({id:'ss-divehelmet',n:'Diving Helmet',cat:'Armor',cost:0,pg:null,sp:7,pen:0,fixedLoc:'Head',
+  desc:'SP 7, head only. Armor Penalty: None. Has a light and a camera that feeds back to Fife\'s sub (Tales of the RED: Street Stories p.57–58). The book gives no price.'});
+add({id:'ss-rebreather',n:'Rebreather',cat:'Gear',cost:0,pg:null,
+  desc:'Breathing supply for diving that also keeps you neutrally buoyant in the water (Tales of the RED: Street Stories p.57–58). The book gives no price.'});
+add({id:'ss-flippers',n:'Flippers',cat:'Gear',cost:0,pg:null,
+  desc:'Worn on the feet: no MOVE penalty while swimming (Tales of the RED: Street Stories p.57–58). The book gives no price.'});
+add({id:'ss-dosimeter',n:'Dosimeter Badge',cat:'Gear',cost:0,pg:null,
+  desc:'Warns you when you\'re within 10 m/yds of dangerous levels of radiation (Tales of the RED: Street Stories p.57–58). The book gives no price.'});
 /* ---------- ARMOR (p.350) ---------- */
 [['ar-leathers','Leathers',4,0,20,'Thin leather with reinforced pads at shoulders, hips, and gut.'],
  ['ar-kevlar','Kevlar®',7,0,50,'Can be made into clothes, vests, jackets, business suits, and even bikinis.'],
@@ -1753,10 +1764,13 @@ function secretDecode(key,code){ const o=decodeCode('CPRSEC',code); if(!o||o.v!=
    Design rule: every number has ONE source. Derived values are computed,
    never stored. Humanity, IP and Cash only change through ledger lines.
    ===================================================================== */
-const VERSION = '2.32';
+const VERSION = '2.35';
 const VERSION_DATE = '2026-12-12';
 /* Every delivered update bumps VERSION and adds a line here (newest first). */
 const CHANGELOG=[
+ ['2.35','2026-12-23','📡 Live Table: when something arrives from your GM (a gift, a hit), your sheet waits a random second or few before reporting back, so the whole table doesn\'t answer at the same instant and jam the GM\'s script.'],
+ ['2.34','2026-12-23','📡 Live Table: when the GM\'s table is busy, your sheet quietly tries again a moment later instead of showing an error.'],
+ ['2.33','2026-12-23','Fife\'s dive kit is in the catalog (Tales of the RED: Street Stories p.57–58): Dry Suit (SP 7 body armor), Diving Helmet (SP 7 head armor), Rebreather, Flippers and Dosimeter Badge. Equip the suit and helmet like any armor and hits are reduced by their SP. The book gives no prices, so they show 0eb.'],
  ['2.32','2026-12-23','📡 Live Table checks in every 10 seconds, and after an error it waits longer between tries (up to a minute), so a busy table recovers instead of getting flooded. Rolls, purchases and messages you send still go right away.'],
  ['2.31','2026-12-23','📇 Contacts rolodex (Lifepath & Notes): one card per contact with what they do, where to find them, notes, a picture and a favors ledger (who owes whom, ✓ when settled). Search and A–Z tabs once you have a few. Your old Contacts notes were split into cards automatically, and the original text is kept underneath. Your GM can send you contact cards over 📡 Live.'],
  ['2.30','2026-12-12','📡 Live Table tools from your GM (GM Tool v1.33+): 🎁 rewards land by themselves (IP, eb, gear; cyberware and vehicles wait in a 🎁 bar for you to set up, free). ⚔ In a fight, a bar shows the turn order and buzzes when it\'s your turn (🔔 to mute). 🩹 Conditions your GM sets show at the top and their penalties come off your rolls. 📄 Handouts pop up and are kept on Lifepath & Notes. 📅 The in-game date shows on the top bar; downtime days your GM grants land on the 🛋 Downtime tab, and new months remind you that Rent and Lifestyle are due.'],
@@ -3282,7 +3296,9 @@ async function ltPost(body){ const r=await fetch(LT.u,{method:'POST',redirect:'f
 let ltTimer=null, ltBusy=false, ltKickT=null, ltDirty=false, ltN=0;
 function ltStart(){ if(ltTimer) clearInterval(ltTimer); ltTimer=ltOn()?setInterval(()=>{ ltN++; if(document.hidden&&ltN%4) return; if(Date.now()<ltWaitUntil) return; ltTick(); },LT_POLL):null; }
 function ltFailed(){ ltFails++; ltWaitUntil=Date.now()+Math.min(60000,LT_POLL*Math.pow(2,ltFails-1)); }
-function ltKick(){ if(!ltOn()) return; clearTimeout(ltKickT); ltKickT=setTimeout(()=>ltTick(),500); }
+let ltEvAt=0;
+function ltKick(){ if(!ltOn()) return; clearTimeout(ltKickT); // right after something arrives from the GM (a gift, a hit), every sheet would answer at once: spread those out over a few seconds
+  const d=Date.now()-ltEvAt<2000?1000+Math.random()*6000:500; ltKickT=setTimeout(()=>ltTick(),d); }
 function ltRender(){ const a=document.activeElement; if(a&&a.closest&&a.closest('#app')&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.type!=='checkbox'){ ltDirty=true; save(); return; } ltDirty=false; commit(); }
 function ltNote(title,lines){ LT.notes=[{at:new Date().toISOString(),title,lines}].concat(LT.notes||[]).slice(0,20); ui.ltNew=(ui.ltNew||[]).concat([{title,lines}]); }
 function ltRoll(e){ // every roll on this sheet goes to the GM's 🎲 Player rolls feed; attacks carry what their attack form needs
@@ -3308,10 +3324,11 @@ async function ltTick(){
   try{ if(!String(S.handle||'').trim()){ LT.err='Give your character a handle first: that\'s how the GM\'s hits find you.'; ltSave(); return null; }
     const first=LT.seq==null, snap=crewSnap(), sig=JSON.stringify(Object.assign({},snap,{at:0}))+JSON.stringify(S.hitsApplied||[]);
     const req={a:'sync',t:LT.t,h:S.handle,since:first?1e15:LT.seq,vv:LT.vv==null?-1:LT.vv}; if(sig!==LT.sig||first) req.st={h:S.handle,snap,ha:S.hitsApplied||[]}; const ro=(LT.rollOut||[]).slice(0,20); if(ro.length) req.rolls=ro;
-    const r=await ltPost(req); if(!r||!r.ok){ ltFailed(); LT.err=(r&&r.err)||'No answer'; ltSave(); ltRender(); return r; }
+    const r=await ltPost(req); if(r&&r.busy){ ltWaitUntil=Date.now()+2000; return r; } if(!r||!r.ok){ ltFailed(); LT.err=(r&&r.err)||'No answer'; ltSave(); ltRender(); return r; }
     ltFails=0; ltWaitUntil=0;
     const was=!!LT.err; LT.err=''; LT.okAt=Date.now(); if(req.st) LT.sig=sig; if(ro.length){ const sent=new Set(ro.map(x=>x.id)); LT.rollOut=(LT.rollOut||[]).filter(x=>!sent.has(x.id)); } let ch=was;
     if(first) LT.seq=num(r.seq);
+    if((r.ev||[]).length) ltEvAt=Date.now();
     (r.ev||[]).forEach(e=>{ LT.seq=Math.max(num(LT.seq),num(e.seq)); if(e.type==='hit'&&ltHit(e.code)) ch=true; if(e.type==='sec'&&ltSecret(e.code)) ch=true; if(e.type==='req'&&ltReq(e.code)) ch=true; if(e.type==='msg'&&typeof ltChat==='function'&&ltChat(e.code)) ch=true; if(typeof ltReward==='function'){ if(e.type==='contact'&&typeof ltContact==='function'&&ltContact(e.code)) ch=true; if(e.type==='reward'&&ltReward(e.code)) ch=true; if(e.type==='conds'&&ltConds(e.code)) ch=true; if(e.type==='turn'&&ltTurn(e.code)) ch=true; if(e.type==='handout'&&ltHandout(e.code)) ch=true; if(e.type==='cal'&&ltCal(e.code)) ch=true; if(e.type==='dt'&&ltDt(e.code)) ch=true; } });
     if(r.vendors){ LT.vv=r.vv; ltMarkets(r.vendors); ch=true; }
     if(ltSold(r.sold)) ch=true;
