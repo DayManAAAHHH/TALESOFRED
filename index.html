@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CPR Player Sheet v2.30</title>
+<title>CPR Player Sheet v2.31</title>
 <style>
 :root, [data-theme="dark"]{
   --bg:#0b0f14; --panel:#121821; --panel2:#18212c; --ink:#e3ebf2; --muted:#8ea3b5; --line:#2a3644;
@@ -1753,10 +1753,11 @@ function secretDecode(key,code){ const o=decodeCode('CPRSEC',code); if(!o||o.v!=
    Design rule: every number has ONE source. Derived values are computed,
    never stored. Humanity, IP and Cash only change through ledger lines.
    ===================================================================== */
-const VERSION = '2.30';
+const VERSION = '2.31';
 const VERSION_DATE = '2026-12-12';
 /* Every delivered update bumps VERSION and adds a line here (newest first). */
 const CHANGELOG=[
+ ['2.31','2026-12-23','📇 Contacts rolodex (Lifepath & Notes): one card per contact with what they do, where to find them, notes, a picture and a favors ledger (who owes whom, ✓ when settled). Search and A–Z tabs once you have a few. Your old Contacts notes were split into cards automatically, and the original text is kept underneath. Your GM can send you contact cards over 📡 Live.'],
  ['2.30','2026-12-12','📡 Live Table tools from your GM (GM Tool v1.33+): 🎁 rewards land by themselves (IP, eb, gear; cyberware and vehicles wait in a 🎁 bar for you to set up, free). ⚔ In a fight, a bar shows the turn order and buzzes when it\'s your turn (🔔 to mute). 🩹 Conditions your GM sets show at the top and their penalties come off your rolls. 📄 Handouts pop up and are kept on Lifepath & Notes. 📅 The in-game date shows on the top bar; downtime days your GM grants land on the 🛋 Downtime tab, and new months remind you that Rent and Lifestyle are due.'],
  ['2.29','2026-12-12','🤫 Private chat with your GM (📡 Live): the 🤫 button on the top bar opens a thread only you and your GM can see. Ask for secret things, plan moves, reveal backstory; the GM\'s replies come back here, with a count on the button when something\'s new. The history is saved on your sheet and in your backups.'],
  ['2.28','2026-12-12','☁ Restoring a cloud backup now needs your GM\'s OK: pick the save, your GM clicks Allow in their GM Tool, and it loads by itself. Nobody else at the table can load your character.'],
@@ -1838,6 +1839,7 @@ const HELP = {
  BODY:['Body','Averaged with WILL to set Hit Points. Your Death Save equals your BODY.','Core p.79'],
  EMP:['Empathy','EMP is not edited directly once play starts. It follows your Humanity: every time the ten\'s place of your Humanity changes, EMP becomes that ten\'s place (50 Humanity = EMP 5, 46 Humanity = EMP 4). The number under the box is your original EMP from character creation, which never changes.','Core p.80, 229'],
  bcnm:['Black Chrome Night Markets','Six ready-made Night Markets, each with its Fixer, schedule, location, invite rules, security, and a map of themed stalls. The book doesn\'t list each stall\'s stock, so this sheet stocks every stall with 1d10 kinds of goods that fit its theme (the same count as Core p.338), drawn from Core and Black Chrome. Like any Night Market, it\'s a list of kinds of goods, not limited stock. The GM can reroll, remove or add items, then Share the code.','Black Chrome p.131–155; Core p.337–339'],
+ contacts:['Contacts','One card per person your character can call. Tap a card to open it: name, what they do, where to find them, notes, a picture (shrunk to a small square) and favors. Add a favor as \'They owe me\' or \'I owe them\', mark it ✓ Settled when it\'s paid back; the card header shows what\'s still open. Cards your GM sends over 📡 Live are added here (or fill in an existing card with the same name). If you had contacts in the old notes box, they were split into cards by paragraph (or by line), and the original text is kept under Old contact notes.','Your own notes'],
  live:['Live Table','Your GM can also send rewards (they land on your sheet; cyberware and vehicles wait in a 🎁 bar for you to set up, free), conditions (shown at the top, penalty added to your rolls), handouts (kept on Lifepath & Notes), the in-game date and downtime days, and in a fight a turn bar that beeps on your turn (🔔 mutes it). 🤫 on the top bar is a private chat with your GM: other players never see it. ☁ Backups: while joined, your full sheet is saved to the GM\'s table every few minutes when something changed (last 5 kept), or right away with ☁ Back up now. To restore after clearing your browser: 📡 Live → paste the join code → ☁ Restore a character. Restoring needs your GM to click Allow in their GM Tool, so ask them when you do it. When the GM asks for a roll, a pop-up opens (Roll, with LUCK to spend first); if you close it, it waits in the 🎲 Your GM asks bar at the top until you roll. The GM sees the result, and whether it beat their DV; you only see the DV if they chose to show it. Your GM runs a Live Table from their GM Tool (their own Google Apps Script). Paste the join code under 📡 Live. While joined: every roll you make shows on the GM\'s 🎲 Player rolls feed (attack rolls load straight into the GM\'s attack form, then your damage roll), every few seconds your sheet reports your numbers to the GM\'s Crew page (and, in a fight where the GM tracks you, your HP and armor once you\'ve applied their hits); hits the GM resolves on you are applied here by themselves with the same steps as 📥 Apply hit, and listed in your roll log and change log; secrets sent to you open by themselves into 🤫 Secrets; sellers the GM marks live appear on the 🌙 Night Market page with one shared stock, and your purchase is checked with the GM\'s server first, so two players can\'t both buy the last one. Your handle is your address: keep it the same as the one your GM knows. If the connection drops, codes still work.','Hits: Core p.170, 186–188 · Night Markets: Core p.338'],
  nm:['Night Markets','Only characters with the Fixer Role can roll or change a Night Market here; everyone else loads the codes the GM (or the crew\'s Fixer) sends and buys from them. Roll 1d6 twice for two categories of goods (reroll duplicates). For each, roll 1d10 for how many kinds of items, then d100 that many times on its table (reroll duplicates). Items with Quality ratings are available in every quality. This is a list of kinds of goods, not limited stock. Cyberware stalls also carry the foundations their options need, and send you to a Ripperdoc for free installation; Fashionware is installed on the spot. Whoever rolls the market can Share its code so everyone shops the same market.','Core p.337–339'],
  netrun:['Netrunning','Jacking In or Out is a NET Action. Activating or Deactivating a Program is a NET Action, and each Program can only be Activated once per Round. Attacker Programs deactivate after use. A Program at 0 REZ is Derezzed (2 NET Actions to restore); a Destroyed one is erased. Copies of a Booster stack. Net combat: your Interface + Program ATK + 1d10 vs the target\'s Interface + 1d10 or Program DEF + 1d10. Brain damage goes straight to HP, ignores armor and can\'t cause Critical Injuries. Installing a Program takes an hour.','Core p.197–206, 353'],
@@ -3307,7 +3309,7 @@ async function ltTick(){
     const r=await ltPost(req); if(!r||!r.ok){ LT.err=(r&&r.err)||'No answer'; ltSave(); ltRender(); return r; }
     const was=!!LT.err; LT.err=''; LT.okAt=Date.now(); if(req.st) LT.sig=sig; if(ro.length){ const sent=new Set(ro.map(x=>x.id)); LT.rollOut=(LT.rollOut||[]).filter(x=>!sent.has(x.id)); } let ch=was;
     if(first) LT.seq=num(r.seq);
-    (r.ev||[]).forEach(e=>{ LT.seq=Math.max(num(LT.seq),num(e.seq)); if(e.type==='hit'&&ltHit(e.code)) ch=true; if(e.type==='sec'&&ltSecret(e.code)) ch=true; if(e.type==='req'&&ltReq(e.code)) ch=true; if(e.type==='msg'&&typeof ltChat==='function'&&ltChat(e.code)) ch=true; if(typeof ltReward==='function'){ if(e.type==='reward'&&ltReward(e.code)) ch=true; if(e.type==='conds'&&ltConds(e.code)) ch=true; if(e.type==='turn'&&ltTurn(e.code)) ch=true; if(e.type==='handout'&&ltHandout(e.code)) ch=true; if(e.type==='cal'&&ltCal(e.code)) ch=true; if(e.type==='dt'&&ltDt(e.code)) ch=true; } });
+    (r.ev||[]).forEach(e=>{ LT.seq=Math.max(num(LT.seq),num(e.seq)); if(e.type==='hit'&&ltHit(e.code)) ch=true; if(e.type==='sec'&&ltSecret(e.code)) ch=true; if(e.type==='req'&&ltReq(e.code)) ch=true; if(e.type==='msg'&&typeof ltChat==='function'&&ltChat(e.code)) ch=true; if(typeof ltReward==='function'){ if(e.type==='contact'&&typeof ltContact==='function'&&ltContact(e.code)) ch=true; if(e.type==='reward'&&ltReward(e.code)) ch=true; if(e.type==='conds'&&ltConds(e.code)) ch=true; if(e.type==='turn'&&ltTurn(e.code)) ch=true; if(e.type==='handout'&&ltHandout(e.code)) ch=true; if(e.type==='cal'&&ltCal(e.code)) ch=true; if(e.type==='dt'&&ltDt(e.code)) ch=true; } });
     if(r.vendors){ LT.vv=r.vv; ltMarkets(r.vendors); ch=true; }
     if(ltSold(r.sold)) ch=true;
     ltSave(); if(ch||ltDirty) ltRender(); ltShowReq(); if(typeof ltShowHo==='function') ltShowHo(); ltShowNew(); if(typeof ltAutoBackup==='function') await ltAutoBackup(); return r;
@@ -3939,15 +3941,14 @@ function pageNotes(){
      ${LIFEPATH.map(([k,l])=>`<div class="field"><label>${esc(l)}</label><textarea data-bind="notes.lp.${k}">${esc(n.lp[k]||'')}</textarea></div>`).join('')}
    </div></div>
    <div>
-    ${secretsPanel()}${typeof handoutsPanel==='function'?handoutsPanel():''}
-    <div class="pn"><div class="ph">Life & Contacts</div><div class="pb">
+    ${typeof contactsPanel==='function'?contactsPanel():''}${secretsPanel()}${typeof handoutsPanel==='function'?handoutsPanel():''}
+    <div class="pn"><div class="ph">Life & Housing</div><div class="pb">
      <div class="lp">
       <div class="field"><label>Housing</label><textarea data-bind="notes.housing">${esc(n.housing)}</textarea></div>
       <div class="field"><label>Rent</label><textarea data-bind="notes.rent">${esc(n.rent)}</textarea></div>
       <div class="field"><label>Lifestyle</label><textarea data-bind="notes.lifestyle">${esc(n.lifestyle)}</textarea></div>
       <div class="field"><label>Reputation & Events</label><textarea data-bind="notes.reputation">${esc(n.reputation)}</textarea></div>
      </div>
-     <div class="field"><label>Contacts</label><textarea data-bind="notes.contacts" style="min-height:90px">${esc(n.contacts)}</textarea></div>
      <div class="field"><label>Free Notes</label><textarea data-bind="notes.free" style="min-height:120px">${esc(n.free)}</textarea></div>
     </div></div>
     <div class="pn"><div class="ph">Session Log ${helpBtn('sessions')}<span class="r"><button class="sm" data-act="addsession">+ New session</button></span></div><div class="pb">
@@ -4763,7 +4764,7 @@ function crewSnap(){ // read-only summary for the GM Tool's Crew roster: compute
     vehicles:S.items.filter(i=>i.type==='Vehicle').map(v=>`${v.name} (SDP ${vSDP(v)}/${vSDPmax(v)})`),
     rep:num(S.rep), coward:!!S.repCoward, injuries:S.injuries.map(j=>j.name), addictions:S.addictions||'', ip:ipTotals().avail, cash:cashTotal(),
     deck:(()=>{ const dk=activeDeck(); if(!dk) return null; return {n:dk.name, iface:interfaceRank(), progs:deckItems(dk).filter(i=>progOf(i)&&!i.destroyed).map(i=>i.name), hw:deckItems(dk).filter(i=>isHardware(i)).map(i=>i.name)}; })(),
-    notes:{reputation:S.notes.reputation||'', housing:S.notes.housing||'', lifestyle:S.notes.lifestyle||'', contacts:S.notes.contacts||''}};
+    notes:{reputation:S.notes.reputation||'', housing:S.notes.housing||'', lifestyle:S.notes.lifestyle||'', contacts:Array.isArray(S.contacts)?S.contacts.map(c=>c.name+(c.what?' ('+c.what+')':'')).join('\n'):(S.notes.contacts||'')}};
 }
 function makeCode(withPortrait){
   const o=JSON.parse(JSON.stringify(S)); if(!withPortrait) o.portrait=''; o.rollLog=[]; try{ o.snap=crewSnap(); }catch(e){}
@@ -5009,6 +5010,63 @@ Object.assign(ACT,{
   ltmute:()=>{ LT.mute=!LT.mute; ltSave(); render(); },
   giftopen:e=>{ const g=giftQ().find(x=>x.k===e.dataset.k); if(!g) return; ui.giftK=g.k; openBuy(g.id,{pay:false,qty:g.qty,gift:true}); }
 });
+/* ---------------- 📇 CONTACTS ROLODEX: one card per contact, favors ledger, picture ---------------- */
+function ctSplit(txt){ txt=String(txt||'').trim(); if(!txt) return [];
+  let parts=txt.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean); if(parts.length<2) parts=txt.split(/\n/).map(x=>x.replace(/^[\s•*\-–]+/,'').trim()).filter(Boolean);
+  return parts.map(p=>{ const first=p.split('\n')[0]; const m=first.match(/^(.{1,40}?)\s*(?:[:\-–—,(]|$)/); const name=(m&&m[1]||first.slice(0,40)).trim();
+    return {id:uid(),name:name||'Contact',what:'',where:'',notes:p,pic:'',favors:[],at:new Date().toISOString()}; }); }
+function contacts(){ if(!Array.isArray(S.contacts)){ S.contacts=ctSplit(S.notes&&S.notes.contacts); S.contactsSplit=!!S.contacts.length; } return S.contacts; }
+function ctFavSum(c){ const open=(c.favors||[]).filter(f=>!f.done), owe=open.filter(f=>f.dir==='owe').length, owed=open.filter(f=>f.dir==='owed').length;
+  return [owed?`<span class="chip pos" title="They owe you">↙ owes you ${owed}</span>`:'',owe?`<span class="chip neg" title="You owe them">↗ you owe ${owe}</span>`:''].join(' '); }
+function ctPicHTML(c,sz){ return c.pic?`<img src="${c.pic}" style="width:${sz}px;height:${sz}px;object-fit:cover;border-radius:50%;flex:none">`:`<span style="width:${sz}px;height:${sz}px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--line,#333);flex:none;font-weight:bold">${esc((c.name||'?').trim()[0]||'?').toUpperCase()}</span>`; }
+function contactsPanel(){ const C=contacts(), q=String(ui.ctQ||'').toLowerCase().trim(), L=ui.ctL||'';
+  const letters=[...new Set(C.map(c=>((c.name||'?').trim()[0]||'?').toUpperCase()))].sort();
+  const list=C.filter(c=>(!q||[c.name,c.what,c.where,c.notes].join(' ').toLowerCase().includes(q))&&(!L||((c.name||'?').trim()[0]||'?').toUpperCase()===L)).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+  const card=c=>{ const open=ui.ctOpen===c.id;
+    return `<div class="item" style="margin-top:6px"><div class="hd" style="cursor:pointer;display:flex;gap:8px;align-items:center" data-act="ctopen" data-id="${c.id}">${ctPicHTML(c,30)}<span><b>${esc(c.name||'(no name)')}</b>${c.what?` <span class="small muted">· ${esc(c.what)}</span>`:''}${c.fromGM?' <span class="tiny muted">from GM</span>':''}</span><span class="spacer"></span>${ctFavSum(c)}<span class="tiny muted">${open?'▲':'▼'}</span></div>
+     ${open?`<div class="bd"><div class="lp">
+       <div class="field"><label>Name</label><input data-ct="${c.id}|name" value="${esc(c.name)}"></div>
+       <div class="field"><label>What they do</label><input data-ct="${c.id}|what" value="${esc(c.what)}" placeholder="fixer, ripperdoc, NCPD sergeant…"></div>
+       <div class="field"><label>Where to find them / how to reach them</label><input data-ct="${c.id}|where" value="${esc(c.where)}" placeholder="Afterlife bar, Agent number, burner voicemail…"></div></div>
+      <div class="field"><label>Notes</label><textarea data-ct="${c.id}|notes" style="min-height:70px">${esc(c.notes)}</textarea></div>
+      <div class="row" style="align-items:center;gap:8px">${ctPicHTML(c,56)}<label class="small">Picture <input type="file" accept="image/*" data-ctpic="${c.id}"></label>${c.pic?`<button class="sm" data-act="ctpicrm" data-id="${c.id}">Remove picture</button>`:''}</div>
+      <div class="small" style="margin-top:8px"><b>Favors</b></div>
+      ${(c.favors||[]).map(f=>`<div class="kv small" style="${f.done?'opacity:.55;text-decoration:line-through':''}"><span>${f.dir==='owe'?'↗ You owe them':'↙ They owe you'}: ${esc(f.what||'a favor')} <span class="tiny muted">${esc(f.date||'')}${S.gameDate&&f.gdate?' · '+esc(f.gdate):''}</span></span><span><button class="sm" data-act="ctfavdone" data-id="${c.id}" data-k="${f.id}">${f.done?'↺ Reopen':'✓ Settled'}</button> <button class="sm" data-act="ctfavrm" data-id="${c.id}" data-k="${f.id}">✕</button></span></div>`).join('')||'<div class="tiny muted">No favors yet.</div>'}
+      <div class="row" style="margin-top:4px"><select id="ctf_dir_${c.id}"><option value="owed">They owe me</option><option value="owe">I owe them</option></select><input id="ctf_what_${c.id}" placeholder="a favor, 500eb, a ride out of Watson…" style="flex:1"><button class="sm" data-act="ctfavadd" data-id="${c.id}">+ Add</button></div>
+      <div class="act" style="justify-content:flex-start"><button class="sm" data-act="ctdel" data-id="${c.id}">🗑 Delete contact</button></div></div>`:''}</div>`; };
+  return `<div class="pn"><div class="ph">📇 Contacts (${C.length}) ${helpBtn('contacts')}<span class="r"><button class="pri sm" data-act="ctnew">+ New contact</button></span></div><div class="pb">
+   ${S.contactsSplit?`<div class="warnbox small">Your old Contacts notes were split into cards. Check the names; the full original text is kept under "Old contact notes" below. <button class="link tiny" data-act="ctsplitok">OK</button></div>`:''}
+   ${C.length>3?`<div class="row" style="align-items:center"><input id="ct_q" value="${esc(ui.ctQ||'')}" placeholder="🔍 Search contacts" style="flex:1"></div>
+    <div class="row tiny" style="flex-wrap:wrap;gap:3px;margin-top:4px"><button class="sm ${L?'':'pri'}" data-act="ctletter" data-k="">All</button>${letters.map(x=>`<button class="sm ${L===x?'pri':''}" data-act="ctletter" data-k="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:''}
+   ${list.map(card).join('')||`<div class="small muted" style="margin-top:6px">${C.length?'No contacts match.':'No contacts yet. Add the people your character can call: fixers, ripperdocs, old friends, the cop who owes you one.'}</div>`}
+   ${S.notes&&S.notes.contacts?`<details style="margin-top:8px"><summary class="tiny muted" style="cursor:pointer">Old contact notes (before cards)</summary><textarea data-bind="notes.contacts" style="min-height:80px">${esc(S.notes.contacts)}</textarea></details>`:''}
+  </div></div>`; }
+function ctFind(id){ return contacts().find(c=>c.id===id); }
+function ctShrink(file){ return new Promise((res,rej)=>{ const fr=new FileReader(); fr.onload=()=>{ const im=new Image(); im.onload=()=>{ const s=Math.min(1,200/Math.max(im.width,im.height)), cv=document.createElement('canvas'); cv.width=Math.max(1,Math.round(im.width*s)); cv.height=Math.max(1,Math.round(im.height*s)); cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height); res(cv.toDataURL('image/jpeg',0.75)); }; im.onerror=()=>rej(new Error('Couldn\'t read that picture.')); im.src=fr.result; }; fr.readAsDataURL(file); }); }
+function ltContact(code){ let o=null; try{ o=JSON.parse(code); }catch(e){} if(!o||!o.id||!o.name) return false; S.ctSeen=S.ctSeen||[]; if(S.ctSeen.includes(o.id)) return false; S.ctSeen.push(o.id); S.ctSeen=S.ctSeen.slice(-100);
+  if(o.pic&&!/^data:image\//.test(o.pic)) o.pic='';
+  let c=contacts().find(x=>String(x.name).trim().toLowerCase()===String(o.name).trim().toLowerCase()); const isNew=!c;
+  if(!c){ c={id:uid(),name:o.name,what:'',where:'',notes:'',pic:'',favors:[],at:new Date().toISOString(),fromGM:true}; contacts().push(c); }
+  ['what','where','pic'].forEach(k=>{ if(o[k]&&!c[k]) c[k]=o[k]; }); if(o.notes) c.notes=c.notes?(c.notes.includes(o.notes)?c.notes:c.notes+'\n'+o.notes):o.notes;
+  if(o.fav&&o.fav.what) (c.favors=c.favors||[]).push({id:uid(),dir:o.fav.dir==='owe'?'owe':'owed',what:o.fav.what,date:today(),gdate:S.gameDate||''});
+  ui.why=`Contact from GM: ${o.name}`; ui.whyAt=Date.now(); ltNote(`📇 ${isNew?'New contact':'Contact updated'}: ${o.name}`,[o.what||'',o.fav&&o.fav.what?`${o.fav.dir==='owe'?'You owe them':'They owe you'}: ${o.fav.what}`:'','In your rolodex on Lifepath & Notes → 📇 Contacts.'].filter(Boolean)); ui.ctOpen=c.id; return true; }
+Object.assign(ACT,{
+  ctnew:()=>{ const c={id:uid(),name:'',what:'',where:'',notes:'',pic:'',favors:[],at:new Date().toISOString()}; contacts().push(c); ui.ctOpen=c.id; ui.ctQ=''; ui.ctL=''; commit(); const i=document.querySelector(`[data-ct="${c.id}|name"]`); if(i) i.focus(); },
+  ctopen:e=>{ ui.ctOpen=ui.ctOpen===e.dataset.id?null:e.dataset.id; render(); },
+  ctletter:e=>{ ui.ctL=e.dataset.k; render(); },
+  ctsplitok:()=>{ S.contactsSplit=false; commit(); },
+  ctdel:e=>{ const c=ctFind(e.dataset.id); if(!c||!confirm(`Delete ${c.name||'this contact'}?`)) return; S.contacts=contacts().filter(x=>x.id!==c.id); ui.why=`Deleted contact ${c.name}`; ui.whyAt=Date.now(); commit(); },
+  ctpicrm:e=>{ const c=ctFind(e.dataset.id); if(c){ c.pic=''; commit(); } },
+  ctfavadd:e=>{ const c=ctFind(e.dataset.id); if(!c) return; const w=($('#ctf_what_'+c.id)||{}).value||''; if(!w.trim()){ toast('What is the favor?'); return; }
+    (c.favors=c.favors||[]).push({id:uid(),dir:($('#ctf_dir_'+c.id)||{}).value==='owe'?'owe':'owed',what:w.trim(),date:today(),gdate:S.gameDate||''}); ui.why=`Favor with ${c.name}`; ui.whyAt=Date.now(); commit(); },
+  ctfavdone:e=>{ const c=ctFind(e.dataset.id), f=c&&(c.favors||[]).find(x=>x.id===e.dataset.k); if(!f) return; f.done=!f.done; ui.why=`Favor ${f.done?'settled':'reopened'} with ${c.name}`; ui.whyAt=Date.now(); commit(); },
+  ctfavrm:e=>{ const c=ctFind(e.dataset.id); if(!c) return; c.favors=(c.favors||[]).filter(x=>x.id!==e.dataset.k); commit(); }
+});
+document.addEventListener('change',async ev=>{ const el=ev.target; if(!el||!el.dataset) return;
+  if(el.dataset.ct){ const [id,k]=el.dataset.ct.split('|'), c=ctFind(id); if(!c) return; c[k]=el.value; ui.why=`Contact: ${c.name||'(new)'}`; ui.whyAt=Date.now(); commit(); return; }
+  if(el.dataset.ctpic&&el.files&&el.files[0]){ const c=ctFind(el.dataset.ctpic); try{ c.pic=await ctShrink(el.files[0]); commit(); }catch(e){ toast(e.message||String(e)); } } });
+document.addEventListener('input',ev=>{ const el=ev.target; if(el&&el.id==='ct_q'){ ui.ctQ=el.value; render(); } });
+setTimeout(()=>{ try{ if(!Array.isArray(S.contacts)&&S.notes&&S.notes.contacts){ contacts(); save(); render(); } }catch(e){} },0);
 </script>
 </body>
 </html>
